@@ -1,3 +1,4 @@
+import { RATE_NOTICE, STAY_PLANS, STAY_EXTRAS } from '../data/stayRates';
 import Link from 'next/link';
 import { ManagedImage } from '../cms/ManagedImage';
 import React, { useEffect, useRef, useState } from 'react';
@@ -47,7 +48,7 @@ export function BookingView({ language, draft, onChange, onOpenConcierge }: Book
     const invalid = bookingError(draft, latestRoom, todayISO(), latestOffer);
     if (invalid) { setError(invalid); return; }
     if (!draft.termsAccepted) { setError('Please confirm that this is a reservation request.'); return; }
-    const payload = reservationPayload(draft, latestRoom!, latestOffer);
+    const payload = reservationPayload(draft, latestRoom!, latestOffer, latest.content);
     const signature = JSON.stringify(payload);
     if (delivered.current.payload !== signature) delivered.current = { payload: signature, recipients: new Set() };
     setSending(true); setError(null);
@@ -88,7 +89,7 @@ export function BookingView({ language, draft, onChange, onOpenConcierge }: Book
             <section id="booking-step-1" className={panelClass}><h2 className="font-serif-display text-2xl mb-6">2. {t('Guests')}</h2><div className="grid grid-cols-2 gap-4">
               <label className="text-sm space-y-2 block"><span>{t('Adults')}</span><input name="adults" type="number" min="1" step="1" required value={draft.adults} className={fieldClass} onChange={e => update('adults', e.target.valueAsNumber)} /></label>
               <label className="text-sm space-y-2 block"><span>{t('Children')}</span><input name="children" type="number" min="0" step="1" required value={draft.children} className={fieldClass} onChange={e => update('children', e.target.valueAsNumber)} /></label>
-            </div></section>
+            </div><label className="flex items-start gap-3 text-sm mt-5"><input type="checkbox" checked={!!draft.groupBooking} onChange={e => update('groupBooking', e.target.checked)} />{t('Group booking — multiple rooms may be required')}</label>{draft.groupBooking && <p className="text-xs mt-3">{t('Choose a preferred accommodation. The lodge will confirm the room allocation for your group.')}</p>}</section>
             <section id="booking-step-2" className={panelClass}><h2 className="font-serif-display text-2xl mb-6">3. {t('Rooms & Apartments')}</h2><div className="space-y-4">
               {ACCOMMODATIONS.map(item => <label key={item.id} className={`flex gap-4 items-start rounded-xl p-4 border cursor-pointer ${draft.roomId === item.id ? 'border-[#006194] bg-[#ebf5ff] dark:bg-white/10 ring-1 ring-[#006194]' : 'border-[#bfc7d2]/30'}`}>
                 <input type="radio" name="roomId" value={item.id} required checked={draft.roomId === item.id} onChange={() => update('roomId', item.id)} className="mt-2 accent-[#006194]" />
@@ -96,8 +97,14 @@ export function BookingView({ language, draft, onChange, onOpenConcierge }: Book
                 <span className="flex-1 min-w-0"><span className="block font-serif-display text-xl">{t(item.name)}</span><span className="block text-xs mt-1">{t(item.capacity)} • {t(item.bedType)}</span><span className="block text-sm font-bold text-[#006194] dark:text-[#93ccff] mt-2">{roomPrice(item, language) ?? t('Price on request')}{item.pricePerNight !== null && ` ${t('/ night')}`}</span><Link href={`/rooms/${item.id}`} className="inline-block text-xs underline mt-2">{t('View Details')}</Link></span>
               </label>)}
             </div></section>
+            <section className={panelClass}><h2 className="font-serif-display text-2xl mb-4">{t('Rates & Packages')}</h2><p className="text-sm mb-4">{t('Per person / night')}</p><label className="text-sm space-y-2 block"><span>{t('Preferred package')}</span><select name="mealPlan" className={fieldClass} value={draft.mealPlan ?? 'room-only'} onChange={e => onChange(current => ({ ...current, mealPlan: e.target.value as BookingDraft['mealPlan'], extras: (current.extras ?? []).filter(id => id !== 'breakfast' || e.target.value === 'room-only') }))}>{STAY_PLANS.map(plan => <option key={plan.id} value={plan.id}>{t(plan.label)}</option>)}</select></label>
+              {STAY_PLANS.filter(plan => plan.id === (draft.mealPlan ?? 'room-only')).map(plan => <div key={plan.id} className="text-sm space-y-2 mt-4"><p>{t(plan.includes)}</p><p>{t('Low Season')}: <strong>{t(plan.low)}</strong></p><p>{t('High Surf Season (Oct – Apr)')}: <strong>{t(plan.high)}</strong></p></div>)}
+              <p className="text-xs mt-4">{t(RATE_NOTICE)} {t('Low-season dates to be confirmed.')}</p>
+              <h3 className="font-serif-display text-xl my-4">{t('Add-ons & Extras')}</h3><div className="space-y-4">{STAY_EXTRAS.filter(extra => extra.id !== 'surf-pack' && (extra.id !== 'breakfast' || (draft.mealPlan ?? 'room-only') === 'room-only')).map(extra => <label key={extra.id} className="flex gap-3 text-sm"><input type="checkbox" name="extras" value={extra.id} checked={(draft.extras ?? []).includes(extra.id)} onChange={e => update('extras', e.target.checked ? [...(draft.extras ?? []), extra.id] : (draft.extras ?? []).filter(id => id !== extra.id))} /><span>{t(extra.label)} — {t(extra.price)}<span className="block text-xs mt-1">{t(extra.note)}</span></span></label>)}</div><p className="text-xs mt-4">{t('Specify extra quantities, meal dates and transfer details in Special requests. Charges will be confirmed before booking.')}</p>
+            </section>
             <section id="booking-step-3" className={panelClass}><h2 className="font-serif-display text-2xl mb-3">{t('Add Surf to Your Stay')}</h2><p className="text-sm text-[#3f4850] dark:text-[#cadced] mb-5">{t('Accommodation comes first. Surf is always optional.')}</p>
-              <label className="text-sm space-y-2 block"><span>{t('Optional surf service')}</span><select name="surfAddon" className={fieldClass} value={draft.surfAddon} onChange={e => update('surfAddon', e.target.value as SurfAddon)}>{SURF_ADDONS.map(addon => <option key={addon.id} value={addon.id}>{t(addon.label)}{addon.price === null ? ` — ${t('Price on request')}` : ''}</option>)}</select></label>
+              <label className="text-sm space-y-2 block"><span>{t('Optional surf service')}</span><select name="surfAddon" className={fieldClass} value={draft.surfAddon} onChange={e => update('surfAddon', e.target.value as SurfAddon)}>{SURF_ADDONS.map(addon => <option key={addon.id} value={addon.id}>{t(addon.label)}{addon.id === 'pack' ? ` — ${t('400 MAD / person')}` : addon.price === null ? ` — ${t('Price on request')}` : ''}</option>)}</select></label>
+              {draft.surfAddon === 'pack' && <p className="text-sm mt-3">{t(STAY_EXTRAS[2].note)}</p>}
               {draft.surfAddon !== 'none' && <p className="text-xs mt-3">{t('Surf pricing, duration and availability will be confirmed separately. No surf charge has been added.')}</p>}
             </section>
             <section id="booking-step-4" className={panelClass}><h2 className="font-serif-display text-2xl mb-6">4. {t('Guest Details')}</h2>
@@ -120,6 +127,9 @@ export function BookingView({ language, draft, onChange, onOpenConcierge }: Book
             <div><dt className="font-semibold">{t('Dates:')}</dt><dd>{draft.checkIn ? formatDate(draft.checkIn, language) : '—'} – {draft.checkOut ? formatDate(draft.checkOut, language) : '—'}</dd></div>
             <div><dt className="font-semibold">{t('Nights:')}</dt><dd>{quote.nights || '—'}</dd></div>
             <div><dt className="font-semibold">{t('Guests')}</dt><dd>{draft.adults || 0} {t('Adults')} • {draft.children || 0} {t('Children')}</dd></div>
+            <div><dt className="font-semibold">{t('Preferred package')}</dt><dd>{t(STAY_PLANS.find(plan => plan.id === (draft.mealPlan ?? 'room-only'))!.label)}</dd></div>
+            {draft.groupBooking && <div><dt>{t('Group booking — multiple rooms may be required')}</dt></div>}
+            {!!draft.extras?.length && <div><dt className="font-semibold">{t('Add-ons & Extras')}</dt><dd>{STAY_EXTRAS.filter(extra => draft.extras?.includes(extra.id)).map(extra => t(extra.label)).join(' · ')}</dd></div>}
             <div><dt className="font-semibold">{t('Accommodation subtotal')}</dt><dd>{money(quote.accommodation)}</dd></div>
             <div><dt className="font-semibold">{t('Optional surf service')}</dt><dd>{t(SURF_ADDONS.find(addon => addon.id === draft.surfAddon)!.label)}</dd></div>
             {draft.offerNights && <div><dt className="font-semibold">{t('Offer request')}</dt><dd>{t(selectedOffer?.title ?? `${draft.offerNights} Nights + Surf`)}</dd></div>}

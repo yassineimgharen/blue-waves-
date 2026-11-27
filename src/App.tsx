@@ -115,7 +115,7 @@ export default function App({ children }: { children: React.ReactNode }) {
   };
   const chooseOffer = (nights: number, offerId?: string) => {
     const offer = cms.data.offers.find(item => item.id === offerId);
-    setBooking(current => ({ ...current, roomId: offer?.roomIds.length && !offer.roomIds.includes(current.roomId) ? '' : current.roomId, offerNights: nights, offerId, checkOut: addNights(current.checkIn, nights) }));
+    setBooking(current => ({ ...current, roomId: offer?.roomIds.length && !offer.roomIds.includes(current.roomId) ? '' : current.roomId, offerNights: nights || null, offerId, checkOut: nights ? addNights(current.checkIn, nights) : current.checkOut }));
     navigateTo('booking');
   };
 

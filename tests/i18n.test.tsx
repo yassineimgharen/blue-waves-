@@ -1,3 +1,4 @@
+import { STAY_PLANS, STAY_EXTRAS, ACCOMMODATION_OVERVIEW, RATE_NOTICE } from '../src/data/stayRates';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -88,4 +89,10 @@ test('legacy CMS English placeholders do not override built-in French or Arabic'
   }
   assert.equal(getTranslator('en', { [key]: { en: 'Custom title', fr: '', ar: '' } })(key), 'Custom title');
   assert.equal(getTranslator('fr', { 'Custom text': { en: 'Custom text', fr: 'Texte personnalisé', ar: '' } })('Custom text'), 'Texte personnalisé');
+});
+
+
+test('all client rate details have French and Arabic catalog entries', () => {
+  const phrases = [...ACCOMMODATION_OVERVIEW, RATE_NOTICE, ...STAY_PLANS.flatMap(plan => [plan.label, plan.low, plan.high, plan.includes]), ...STAY_EXTRAS.flatMap(extra => [extra.label, extra.price, extra.note])];
+  for (const phrase of phrases) assert.ok(Object.hasOwn(translations.en, phrase), `Missing rate translation: ${phrase}`);
 });

@@ -110,6 +110,10 @@ try {
     for (const page of ['Home', 'Rooms & Apartments', 'Offers', 'Rooftop & Restaurant', 'Book Now']) {
       await click(t(page));
       await checkIcons();
+      if (page === 'Home' || page === 'Offers') {
+        assert.ok(await evaluate(`document.querySelector('#stay-rates').textContent.includes(${JSON.stringify(t('400 MAD / person'))})`));
+        assert.ok(await evaluate(`document.querySelector('#stay-rates').textContent.includes(${JSON.stringify(t('Per person / night'))})`));
+      }
       if (language !== 'en') await checkLocalizedText(language);
       if (page === 'Rooftop & Restaurant') {
         await click(t('Rooftop Terrace'), 'main');
@@ -121,6 +125,20 @@ try {
       console.log(`PASS ${language}: ${page}`);
     }
   }
+  await evaluate(`(() => {
+    const select = document.querySelector('select[name="mealPlan"]');
+    select.value = 'full-board'; select.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await tick();
+  assert.equal(await evaluate(`!!document.querySelector('input[name="extras"][value="breakfast"]')`), false);
+  await evaluate(`document.querySelector('input[name="extras"][value="airport"]').click()`);
+  await tick();
+  assert.ok(await evaluate(`document.querySelector('aside').textContent.includes('Airport transfer')`));
+  assert.ok(await evaluate(`document.querySelector('aside').textContent.includes('Full Board')`));
+  await evaluate(`document.querySelector('input[name="extras"][value="airport"]').click()`);
+  await evaluate(`(() => { const select = document.querySelector('select[name="mealPlan"]'); select.value = 'room-only'; select.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await tick();
+  console.log('PASS seasonal packages, conditional breakfast and extras in booking summary');
   // Card -> unique room URL -> booking. Room selection survives navigation and language changes.
   await click('Rooms & Apartments');
   const roomLinks = await evaluate(`Array.from(document.querySelectorAll('main article h3 a'), link => link.getAttribute('href'))`);

@@ -5,7 +5,7 @@ import { emptyBooking, bookingQuote, bookingError, addNights, stayNights, roomPr
 import { reservationPayload } from '../src/lib/reservation';
 
 const room = { ...ACCOMMODATIONS[0], pricePerNight: 120, maxGuests: 2 };
-const draft = { ...emptyBooking, roomId: room.id, checkIn: '2027-03-27', checkOut: '2027-03-30' };
+const draft = { ...emptyBooking, mealPlan: undefined, roomId: room.id, checkIn: '2027-03-27', checkOut: '2027-03-30' };
 
 test('stay-only quote uses the shared room rate and adds no surf fee', () => {
   assert.deepEqual(bookingQuote(draft, room), { nights: 3, accommodation: 360, surf: 0, total: 360 });
@@ -60,4 +60,26 @@ test('published CMS offers retain their actual prices, restrictions and identity
   assert.equal(payload.grand_total, 'MAD 300');
   assert.match(payload.offer, /Winter escape/);
   assert.equal(roomPrice({ ...room, pricePerNight: 125.5 }, 'en'), '€125.5');
+});
+
+test('seasonal per-person plans and extras require a confirmed quote, never the old room-night total', () => {
+  const request = { ...draft, mealPlan: 'full-board' as const, surfAddon: 'pack' as const, extras: ['airport', 'meal'] };
+  assert.equal(bookingQuote(request, room).accommodation, null);
+  assert.equal(bookingQuote(request, room).total, null);
+  const payload = reservationPayload(request, room);
+  assert.match(payload.meal_plan, /510 MAD.*560 MAD/);
+  assert.match(payload.surf_package, /400 MAD.*Duration/);
+  assert.match(payload.extras, /600 MAD/);
+  assert.equal(payload.extras_total, 'To be confirmed');
+  assert.match(payload.special_requests, /Full Board/);
+  assert.match(payload.special_requests, /Airport transfer/);
+  assert.equal(reservationPayload(request, room, undefined, { '400 MAD / person': { en: '450 MAD / person', fr: '', ar: '' } }).surf_package.includes('450 MAD'), true);
+});
+
+test('group requests allow room allocation by the lodge; individual requests still enforce capacity', () => {
+  const group = { ...draft, mealPlan: 'room-only' as const, adults: 12, groupBooking: true };
+  assert.equal(bookingError(group, room, '2027-01-01'), null);
+  assert.match(bookingError({ ...group, groupBooking: false }, room, '2027-01-01')!, /capacity/);
+  assert.equal(bookingQuote(group, room).total, null);
+  assert.equal(reservationPayload(group, room).rooms, 'Group allocation to be confirmed');
 });

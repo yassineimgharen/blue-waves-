@@ -80,9 +80,12 @@ export interface Testimonial {
   rating: number;
 }
 
-export type SurfAddon = 'none' | 'lesson' | 'session' | 'guiding' | 'rental';
+export type SurfAddon = 'none' | 'pack' | 'lesson' | 'session' | 'guiding' | 'rental';
 
 export interface BookingDraft {
+  mealPlan?: 'room-only' | 'breakfast' | 'full-board';
+  extras?: string[];
+  groupBooking?: boolean;
   roomId: string;
   checkIn: string;
   checkOut: string;

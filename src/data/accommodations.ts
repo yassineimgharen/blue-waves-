@@ -57,6 +57,7 @@ export const ROOM_GROUPS = [
 
 export const SURF_ADDONS: { id: SurfAddon; label: string; price: number | null }[] = [
   { id: 'none',    label: 'Stay Only',         price: 0    },
+  { id: 'pack', label: 'Surf Pack & Local Spots Transport', price: null },
   { id: 'lesson',  label: 'Surf Lesson',        price: null },
   { id: 'session', label: 'Surf Session',       price: null },
   { id: 'guiding', label: 'Surf Guiding',       price: null },

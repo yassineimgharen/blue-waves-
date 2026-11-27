@@ -1,9 +1,11 @@
+import { rateMessages } from './rateTranslations';
 import { stayMessages } from './stayTranslations';
 import { Language } from '../types';
 
 // English source phrases are stable catalog keys. IDs and form values stay language-neutral.
 const messages = {
   ...stayMessages,
+  ...rateMessages,
   "Blue Wave Lodge": {"fr": "Blue Wave Lodge", "ar": "Blue Wave Lodge"},
   "Rooftop & Restaurant": {"fr": "Terrasse panoramique et restaurant", "ar": "تراس السطح والمطعم"},
   "Savour fresh Moroccan cuisine with panoramic Atlantic views from our rooftop terrace and restaurant.": {"fr": "Savourez une cuisine marocaine fraîche avec une vue panoramique sur l’Atlantique depuis notre terrasse et notre restaurant.", "ar": "استمتع بمأكولات مغربية طازجة وإطلالات بانورامية على المحيط الأطلسي من تراس السطح والمطعم."},
