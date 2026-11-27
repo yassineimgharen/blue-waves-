@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
+  experimental: { agentUpgrade: 'security' },
   devIndicators: false,
   reactStrictMode: true,
   serverExternalPackages: ['@neondatabase/serverless', '@vercel/blob'],
