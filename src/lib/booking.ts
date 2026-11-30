@@ -3,6 +3,7 @@ import type { BookingDraft, RoomItem } from '../types';
 import { SURF_ADDONS } from '../data/accommodations';
 import { locales } from '../i18n/translations';
 import type { Language } from '../types';
+import type { ExperienceId } from '../data/experiences';
 
 export const emptyBooking: BookingDraft = {
   mealPlan: 'room-only', extras: [], groupBooking: false,
@@ -10,6 +11,12 @@ export const emptyBooking: BookingDraft = {
   surfAddon: 'none', offerNights: null, firstName: '', lastName: '',
   email: '', phone: '', country: '', specialRequests: '', termsAccepted: false,
 };
+
+export function selectExperience(draft: BookingDraft, experience: ExperienceId): BookingDraft {
+  return experience === 'surf'
+    ? { ...draft, surfAddon: 'pack' }
+    : { ...draft, extras: [...new Set([...(draft.extras ?? []), 'yoga'])] };
+}
 
 export function todayISO() {
   const today = new Date();

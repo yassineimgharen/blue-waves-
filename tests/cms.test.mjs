@@ -29,6 +29,9 @@ test('CMS authentication, authorization, publishing, media and persistence', asy
     });
     await t.test('login rotates to an opaque HttpOnly session and enforces origins', async () => {
       assert.equal((await request('/api/admin/login', 'POST', { email, password }, { origin: 'https://evil.example' })).status, 403);
+      assert.equal((await request('/api/admin/login', 'POST', {}, { origin: 'http://127.0.0.1:3000' })).status, 400, 'loopback alias reaches login validation');
+      assert.equal((await request('/api/admin/login', 'POST', {}, { origin: 'http://localhost:3001' })).status, 403, 'other ports remain untrusted');
+      assert.equal((await request('/api/admin/login', 'POST', {}, { origin: 'http://127.0.0.1:3000', 'sec-fetch-site': 'cross-site' })).status, 403, 'cross-site requests remain blocked');
       assert.equal((await request('/api/admin/login', 'POST', { email, password: 'wrong' })).status, 401);
       const response = await request('/api/admin/login', 'POST', { email, password }); assert.equal(response.status, 200);
       assert.match(response.headers.get('set-cookie'), /HttpOnly/); assert.match(response.headers.get('set-cookie'), /SameSite=Strict/);

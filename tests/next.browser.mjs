@@ -22,6 +22,12 @@ try {
   assert.ok(home.includes('Stay by the Ocean.'), 'Public content must be server-rendered, not a loading screen');
   assert.ok(home.includes('__NEXT_DATA__'));
   assert.equal((await fetch(origin + '/rooms/nonexistent')).status, 404);
+  assert.equal((await fetch(origin + '/offers/nonexistent')).status, 404);
+  for (const [path, title] of [['/offers/surf', 'Surf by the Atlantic'], ['/offers/yoga', 'Yoga at your own pace']]) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200);
+    assert.ok((await response.text()).includes(title), `${path} content must be server-rendered`);
+  }
   for (const path of ['/data/lodge.sqlite', '/server/owner.mjs', '/.env']) assert.equal((await fetch(origin + path)).status, 404);
   const test = spawn(process.execPath, ['--import', 'tsx', 'tests/i18n.browser.mjs'], { env: { ...process.env, I18N_BASE_URL: origin }, stdio: 'inherit' });
   children.push(test);

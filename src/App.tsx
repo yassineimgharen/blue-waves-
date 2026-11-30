@@ -11,7 +11,9 @@ import { StayView } from './views/StayView';
 import { OffersView } from './views/OffersView';
 import { RoomDetailView } from './views/RoomDetailView';
 import { useSite, startSiteSync, refreshSite } from './cms/store';
-import { emptyBooking, addNights } from './lib/booking';
+import { emptyBooking, addNights, selectExperience } from './lib/booking';
+import { ExperienceView } from './views/ExperienceView';
+import type { ExperienceId } from './data/experiences';
 import { DiningView } from './views/DiningView';
 import { BookingView } from './views/BookingView';
 
@@ -20,14 +22,15 @@ interface SiteContextValue {
   navigateTo: (screen: ScreenType, section?: string) => void;
   bookRoom: (room: RoomItem) => void;
   chooseOffer: (nights: number, offerId?: string) => void;
+  chooseExperience: (id: ExperienceId) => void;
   booking: BookingDraft;
   setBooking: React.Dispatch<React.SetStateAction<BookingDraft>>;
   setIsConciergeOpen: React.Dispatch<React.SetStateAction<boolean>>;
   cms: ReturnType<typeof useSite>;
 }
 const SiteContext = createContext<SiteContextValue | null>(null);
-export function SiteView({ screen, roomId }: { screen: ScreenType; roomId?: string }) {
-  const { language, navigateTo, bookRoom, chooseOffer, booking, setBooking, setIsConciergeOpen, cms } = useContext(SiteContext)!;
+export function SiteView({ screen, roomId, experienceId }: { screen: ScreenType; roomId?: string; experienceId?: ExperienceId }) {
+  const { language, navigateTo, bookRoom, chooseOffer, chooseExperience, booking, setBooking, setIsConciergeOpen, cms } = useContext(SiteContext)!;
   const t = useTranslator(language);
   const activeRoom = cms.data.rooms.find((room: RoomItem) => room.id === roomId);
   return <>        {screen === 'home' && (
@@ -45,7 +48,9 @@ export function SiteView({ screen, roomId }: { screen: ScreenType; roomId?: stri
           <StayView language={language} onBook={bookRoom} />
         )}
 
-        {screen === 'offers' && <OffersView language={language} onChoose={chooseOffer} />}
+        {screen === 'offers' && (experienceId
+          ? <ExperienceView experienceId={experienceId} language={language} onRequest={chooseExperience} />
+          : <OffersView language={language} onChoose={chooseOffer} />)}
         {screen === 'dining' && <DiningView language={language} onNavigate={navigateTo} />}
         {screen === 'room' && (activeRoom
           ? <RoomDetailView key={activeRoom.id} room={activeRoom} language={language} onBook={bookRoom} />
@@ -65,7 +70,7 @@ export function SiteView({ screen, roomId }: { screen: ScreenType; roomId?: stri
 
 export default function App({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const currentScreen: ScreenType = router.pathname === "/rooms/[id]" ? "room" : router.pathname === "/rooms" ? "stay" : (["/offers", "/booking", "/dining"].includes(router.pathname) ? router.pathname.slice(1) as ScreenType : "home");
+  const currentScreen: ScreenType = router.pathname === "/rooms/[id]" ? "room" : router.pathname === "/rooms" ? "stay" : router.pathname.startsWith('/offers') ? 'offers' : (["/booking", "/dining"].includes(router.pathname) ? router.pathname.slice(1) as ScreenType : "home");
   const cms = useSite();
   useEffect(startSiteSync, []);
   const [booking, setBooking] = useState<BookingDraft>({ ...emptyBooking });
@@ -118,11 +123,15 @@ export default function App({ children }: { children: React.ReactNode }) {
     setBooking(current => ({ ...current, roomId: offer?.roomIds.length && !offer.roomIds.includes(current.roomId) ? '' : current.roomId, offerNights: nights || null, offerId, checkOut: nights ? addNights(current.checkIn, nights) : current.checkOut }));
     navigateTo('booking');
   };
+  const chooseExperience = (id: ExperienceId) => {
+    setBooking(current => selectExperience(current, id));
+    navigateTo('booking');
+  };
 
   if (["/admin", "/404", "/_error"].includes(router.pathname)) return <>{children}</>;
   if (!cms.loaded) return <div className="min-h-screen grid place-items-center bg-[#f6faff] text-[#006194] p-6"><div role="status">{t(cms.error || 'Loading Blue Wave Lodge…')}{cms.error && <button className="block mt-4 underline" onClick={() => void refreshSite()}>{t('Try again')}</button>}</div></div>;
   return (
-    <SiteContext.Provider value={{ language, navigateTo, bookRoom, chooseOffer, booking, setBooking, setIsConciergeOpen, cms }}><div className="min-h-screen flex flex-col bg-[#f6faff] dark:bg-[#071a26] text-[#071a26] dark:text-[#f6faff] font-sans antialiased transition-colors duration-200">
+    <SiteContext.Provider value={{ language, navigateTo, bookRoom, chooseOffer, chooseExperience, booking, setBooking, setIsConciergeOpen, cms }}><div className="min-h-screen flex flex-col bg-[#f6faff] dark:bg-[#071a26] text-[#071a26] dark:text-[#f6faff] font-sans antialiased transition-colors duration-200">
       {/* Primary Header & Top Navigation */}
       <Header
         currentScreen={currentScreen}

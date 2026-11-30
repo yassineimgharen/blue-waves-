@@ -100,8 +100,17 @@ try {
     await tick();
   }
   assert.ok(await evaluate('!!document.querySelector("header")'), 'App did not load');
-  assert.ok(await evaluate(`document.fonts.load('24px "Material Symbols Outlined"', 'south equalizer')
-    .then(fonts => fonts.length > 0 && fonts.every(font => font.status === 'loaded'))`));
+  assert.ok(await evaluate(`(async () => {
+    // The app can hydrate before the external icon stylesheet has arrived.
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if ([...document.fonts].some(font => font.family.includes('Material Symbols Outlined'))) {
+        const fonts = await document.fonts.load('24px "Material Symbols Outlined"', 'south equalizer');
+        return fonts.length > 0 && fonts.every(font => font.status === 'loaded');
+      }
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    return false;
+  })()`), 'Material Symbols font must load');
   for (const language of ['ar', 'fr', 'en']) {
     const t = getTranslator(language);
     await click(language.toUpperCase());
@@ -176,6 +185,39 @@ try {
   await click('Home'); await click('Book Now');
   assert.equal(await evaluate(`document.querySelector('input[name="checkIn"]').value`), '2027-11-08');
   assert.equal(await evaluate(`document.querySelector('input[name="roomId"]:checked').value`), 'amlal');
+  // Experience cards open their own translated pages and preserve the stay request.
+  for (const language of ['en', 'fr', 'ar']) {
+    const t = getTranslator(language);
+    await click(language.toUpperCase());
+    for (const [id, title] of [['surf', 'Surf by the Atlantic'], ['yoga', 'Yoga at your own pace']]) {
+      await evaluate(`window.next.router.push('/offers')`); await tick();
+      const href = await evaluate(`document.querySelector('#experience-offers a[href="/offers/${id}"]').getAttribute('href')`);
+      assert.equal(href, `/offers/${id}`);
+      await evaluate(`window.next.router.push(${JSON.stringify(href)})`); await tick();
+      assert.equal(await evaluate(`document.querySelector('main h1').textContent`), t(title));
+      assert.ok(await evaluate(`document.querySelector('main aside').textContent.includes(${JSON.stringify(t(id === 'surf' ? '400 MAD / person' : 'Price on request'))})`));
+      if (language !== 'en') await checkLocalizedText(language);
+      for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+        await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 640 });
+        await evaluate(`document.documentElement.classList.toggle('dark', ${language === 'ar'})`); await tick();
+        assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth + 1`), `${language} ${id}: overflow at ${width}px`);
+      }
+      assert.ok(await evaluate(`Promise.all([...document.querySelectorAll('main img')].map(img => { img.loading = 'eager'; return img.decode(); })).then(() => true)`));
+    }
+  }
+  await click('EN');
+  await click('Add yoga to my stay', 'main aside');
+  assert.equal(await evaluate(`document.querySelector('input[name="extras"][value="yoga"]').checked`), true);
+  assert.equal(await evaluate(`document.querySelector('select[name="surfAddon"]').value`), 'none');
+  assert.ok(await evaluate(`document.querySelector('aside').textContent.includes('Yoga session')`));
+  await evaluate(`window.next.router.push('/offers/surf')`); await tick();
+  await click('Add surf to my stay', 'main aside');
+  assert.equal(await evaluate(`document.querySelector('select[name="surfAddon"]').value`), 'pack');
+  assert.equal(await evaluate(`document.querySelector('input[name="extras"][value="yoga"]').checked`), true);
+  assert.equal(await evaluate(`document.querySelector('input[name="checkIn"]').value`), '2027-11-08');
+  assert.equal(await evaluate(`document.querySelector('input[name="checkOut"]').value`), '2027-11-11');
+  assert.equal(await evaluate(`document.querySelector('input[name="roomId"]:checked').value`), 'amlal');
+  console.log('PASS surf and yoga pages: languages, responsive layouts, photos and booking preselection without losing stay choices');
   // Mobile navigation retains every accommodation-first destination.
   await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await click('AR');

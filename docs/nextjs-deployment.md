@@ -6,6 +6,8 @@ The website now uses Next.js 16 (Pages Router) for server-rendered public pages,
 
 Use Node.js 24. Run `npm install`, then `npm run dev`. Open the URL printed in the terminal. If port 3000 is occupied, the launcher chooses another free port and adjusts the admin origin automatically. The existing `data/lodge.sqlite`, owner password and uploaded photos remain in use. `npm run admin:owner` creates or resets an owner account in the configured database.
 
+For local development, `localhost` and `127.0.0.1` are both accepted on the configured origin's exact scheme and port. Other ports and cross-site requests remain blocked. Production and Vercel deployments do not receive these local aliases.
+
 `npm run build` prepares the local image assets and CMS seed, then creates a Next.js production build. `npm start` serves that build. Production admin authentication requires HTTPS and a trusted origin. Set `APP_ORIGIN` to your canonical website URL.
 
 Photos remain in `src/images/`. The prepare script copies them into generated `public/media/` and generates the surf archive manifest. Run the prepare script or restart development after adding photos. Never add the generated copies, database, uploads, or `.env` files to Git. Existing hash bookmarks redirect to normal page URLs.

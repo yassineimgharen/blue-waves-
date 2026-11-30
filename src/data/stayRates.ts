@@ -9,6 +9,7 @@ export const STAY_EXTRAS = [
   { id: 'meal', label: 'Restaurant meal', price: '130 MAD / person / meal', note: 'Lunch or dinner with dessert.' },
   { id: 'surf-pack', label: 'Surf Pack & Local Spots Transport', price: '400 MAD / person', note: 'Board, wetsuit, coach and transport included. Duration and number of sessions to be confirmed.' },
   { id: 'airport', label: 'Airport transfer', price: '600 MAD / round trip', note: 'Arrival and departure. Airport, vehicle capacity and pricing basis to be confirmed.' },
+  { id: 'yoga', label: 'Yoga session', price: 'Price on request', note: 'Session format, duration, equipment and availability to be confirmed.' },
 ] as const;
 export const ACCOMMODATION_OVERVIEW = [
   '5 Standard Rooms: 2 twin beds or 1 double bed — up to 2 guests.',

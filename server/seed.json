@@ -1863,6 +1863,196 @@
       "fr": "560 MAD",
       "ar": "560 درهم"
     },
+    "Optional experiences": {
+      "en": "Optional experiences",
+      "fr": "Expériences en option",
+      "ar": "تجارب اختيارية"
+    },
+    "Make your stay your own.": {
+      "en": "Make your stay your own.",
+      "fr": "Un séjour à votre image.",
+      "ar": "إقامة على طريقتك."
+    },
+    "Settle into your room, then choose a little ocean time or a moment to unwind. Surf and yoga are optional additions to your accommodation.": {
+      "en": "Settle into your room, then choose a little ocean time or a moment to unwind. Surf and yoga are optional additions to your accommodation.",
+      "fr": "Installez-vous dans votre chambre, puis choisissez un moment dans l’océan ou une pause détente. Le surf et le yoga sont des activités en option, en complément de votre hébergement.",
+      "ar": "استقر في غرفتك، ثم اختر بعض الوقت في المحيط أو لحظة للاسترخاء. ركوب الأمواج واليوغا إضافتان اختياريتان إلى إقامتك."
+    },
+    "Surf by the Atlantic": {
+      "en": "Surf by the Atlantic",
+      "fr": "Surfez sur l’Atlantique",
+      "ar": "ركوب الأمواج على الأطلسي"
+    },
+    "Time in the ocean, with a coach, equipment and transport to local surf spots.": {
+      "en": "Time in the ocean, with a coach, equipment and transport to local surf spots.",
+      "fr": "Un moment dans l’océan, avec un coach, le matériel et le transport vers les spots de surf locaux.",
+      "ar": "وقت في المحيط مع مدرب ومعدات ونقل إلى مواقع ركوب الأمواج المحلية."
+    },
+    "Add a surf experience to your stay in Imi Ouaddar. Tell us your level and preferred dates so the lodge can confirm a suitable session with you.": {
+      "en": "Add a surf experience to your stay in Imi Ouaddar. Tell us your level and preferred dates so the lodge can confirm a suitable session with you.",
+      "fr": "Ajoutez une expérience de surf à votre séjour à Imi Ouaddar. Indiquez-nous votre niveau et les dates souhaitées afin que le lodge puisse vous confirmer une séance adaptée.",
+      "ar": "أضف تجربة ركوب الأمواج إلى إقامتك في إيمي وادار. أخبرنا بمستواك والتواريخ التي تفضلها ليؤكد لك النزل جلسة مناسبة."
+    },
+    "Surfers in the Atlantic near the beach": {
+      "en": "Surfers in the Atlantic near the beach",
+      "fr": "Surfeurs dans l’Atlantique près de la plage",
+      "ar": "راكبو أمواج في الأطلسي قرب الشاطئ"
+    },
+    "Surf coaching at the beach": {
+      "en": "Surf coaching at the beach",
+      "fr": "Cours de surf à la plage",
+      "ar": "تدريب على ركوب الأمواج على الشاطئ"
+    },
+    "What is included": {
+      "en": "What is included",
+      "fr": "Ce qui est inclus",
+      "ar": "ما يشمله العرض"
+    },
+    "Surfboard": {
+      "en": "Surfboard",
+      "fr": "Planche de surf",
+      "ar": "لوح ركوب الأمواج"
+    },
+    "Wetsuit": {
+      "en": "Wetsuit",
+      "fr": "Combinaison",
+      "ar": "بدلة غوص"
+    },
+    "Surf coach": {
+      "en": "Surf coach",
+      "fr": "Coach de surf",
+      "ar": "مدرب ركوب الأمواج"
+    },
+    "Transport to local surf spots": {
+      "en": "Transport to local surf spots",
+      "fr": "Transport vers les spots de surf locaux",
+      "ar": "النقل إلى مواقع ركوب الأمواج المحلية"
+    },
+    "Duration, number of sessions and surf conditions will be confirmed by the lodge. Accommodation and meals are priced separately.": {
+      "en": "Duration, number of sessions and surf conditions will be confirmed by the lodge. Accommodation and meals are priced separately.",
+      "fr": "La durée, le nombre de séances et les conditions de surf seront confirmés par le lodge. L’hébergement et les repas sont facturés séparément.",
+      "ar": "يؤكد النزل المدة وعدد الجلسات وظروف ركوب الأمواج. تُحدد أسعار الإقامة والوجبات بشكل منفصل."
+    },
+    "Add surf to my stay": {
+      "en": "Add surf to my stay",
+      "fr": "Ajouter le surf à mon séjour",
+      "ar": "إضافة ركوب الأمواج إلى إقامتي"
+    },
+    "Learn more about surf": {
+      "en": "Learn more about surf",
+      "fr": "En savoir plus sur le surf",
+      "ar": "المزيد عن ركوب الأمواج"
+    },
+    "Yoga at your own pace": {
+      "en": "Yoga at your own pace",
+      "fr": "Le yoga à votre rythme",
+      "ar": "اليوغا على إيقاعك"
+    },
+    "A slower moment by the coast. Ask about a yoga session during your stay.": {
+      "en": "A slower moment by the coast. Ask about a yoga session during your stay.",
+      "fr": "Une parenthèse de calme sur la côte. Renseignez-vous sur une séance de yoga pendant votre séjour.",
+      "ar": "لحظة هدوء قرب الساحل. استفسر عن جلسة يوغا خلال إقامتك."
+    },
+    "Make space to pause during your stay at Blue Wave Lodge. Send us your preferences for yoga and the lodge will confirm the session format, timing and availability with you.": {
+      "en": "Make space to pause during your stay at Blue Wave Lodge. Send us your preferences for yoga and the lodge will confirm the session format, timing and availability with you.",
+      "fr": "Accordez-vous une pause pendant votre séjour à Blue Wave Lodge. Faites-nous part de vos préférences pour le yoga et le lodge vous confirmera le format, les horaires et les disponibilités.",
+      "ar": "خصص وقتاً للراحة خلال إقامتك في بلو ويف لودج. أرسل لنا تفضيلاتك لليوغا وسيؤكد لك النزل شكل الجلسة وموعدها وتوفرها."
+    },
+    "The lodge terrace overlooking the Atlantic": {
+      "en": "The lodge terrace overlooking the Atlantic",
+      "fr": "La terrasse du lodge avec vue sur l’Atlantique",
+      "ar": "تراس النزل المطل على الأطلسي"
+    },
+    "A quiet corner of the lodge terrace": {
+      "en": "A quiet corner of the lodge terrace",
+      "fr": "Un coin paisible de la terrasse du lodge",
+      "ar": "ركن هادئ في تراس النزل"
+    },
+    "Plan your session": {
+      "en": "Plan your session",
+      "fr": "Préparez votre séance",
+      "ar": "خطط لجلستك"
+    },
+    "Your preferred day and time": {
+      "en": "Your preferred day and time",
+      "fr": "Le jour et l’horaire souhaités",
+      "ar": "اليوم والوقت اللذان تفضلهما"
+    },
+    "Your experience level": {
+      "en": "Your experience level",
+      "fr": "Votre niveau de pratique",
+      "ar": "مستوى خبرتك"
+    },
+    "The number of participants": {
+      "en": "The number of participants",
+      "fr": "Le nombre de participants",
+      "ar": "عدد المشاركين"
+    },
+    "Any preferences for your session": {
+      "en": "Any preferences for your session",
+      "fr": "Vos préférences pour la séance",
+      "ar": "أي تفضيلات لجلستك"
+    },
+    "Session length, instructor, equipment and availability will be confirmed by the lodge. Accommodation and meals are priced separately.": {
+      "en": "Session length, instructor, equipment and availability will be confirmed by the lodge. Accommodation and meals are priced separately.",
+      "fr": "La durée de la séance, le professeur, le matériel et les disponibilités seront confirmés par le lodge. L’hébergement et les repas sont facturés séparément.",
+      "ar": "يؤكد النزل مدة الجلسة والمدرب والمعدات والتوفر. تُحدد أسعار الإقامة والوجبات بشكل منفصل."
+    },
+    "Add yoga to my stay": {
+      "en": "Add yoga to my stay",
+      "fr": "Ajouter le yoga à mon séjour",
+      "ar": "إضافة اليوغا إلى إقامتي"
+    },
+    "Learn more about yoga": {
+      "en": "Learn more about yoga",
+      "fr": "En savoir plus sur le yoga",
+      "ar": "المزيد عن اليوغا"
+    },
+    "Learn more": {
+      "en": "Learn more",
+      "fr": "En savoir plus",
+      "ar": "اكتشف المزيد"
+    },
+    "Back to offers": {
+      "en": "Back to offers",
+      "fr": "Retour aux offres",
+      "ar": "العودة إلى العروض"
+    },
+    "More to enjoy during your stay": {
+      "en": "More to enjoy during your stay",
+      "fr": "Encore plus à découvrir pendant votre séjour",
+      "ar": "المزيد للاستمتاع به خلال إقامتك"
+    },
+    "Good to know before you request": {
+      "en": "Good to know before you request",
+      "fr": "À savoir avant votre demande",
+      "ar": "معلومات قبل إرسال طلبك"
+    },
+    "Plan your experience": {
+      "en": "Plan your experience",
+      "fr": "Préparez votre expérience",
+      "ar": "خطط لتجربتك"
+    },
+    "This adds the experience to your stay request. The lodge will confirm availability and the final price before booking.": {
+      "en": "This adds the experience to your stay request. The lodge will confirm availability and the final price before booking.",
+      "fr": "Cette activité sera ajoutée à votre demande de séjour. Le lodge confirmera la disponibilité et le prix final avant la réservation.",
+      "ar": "ستُضاف هذه التجربة إلى طلب إقامتك. سيؤكد النزل التوفر والسعر النهائي قبل الحجز."
+    },
+    "Your room is booked separately. You can also enjoy the lodge without adding an experience.": {
+      "en": "Your room is booked separately. You can also enjoy the lodge without adding an experience.",
+      "fr": "Votre chambre se réserve séparément. Vous pouvez également profiter du lodge sans ajouter d’activité.",
+      "ar": "تُحجز غرفتك بشكل منفصل. يمكنك أيضاً الاستمتاع بالنزل دون إضافة أي تجربة."
+    },
+    "Yoga session": {
+      "en": "Yoga session",
+      "fr": "Séance de yoga",
+      "ar": "جلسة يوغا"
+    },
+    "Session format, duration, equipment and availability to be confirmed.": {
+      "en": "Session format, duration, equipment and availability to be confirmed.",
+      "fr": "Format, durée, matériel et disponibilités de la séance à confirmer.",
+      "ar": "شكل الجلسة ومدتها ومعداتها وتوفرها قيد التأكيد."
+    },
     "Blue Wave Lodge": {
       "en": "Blue Wave Lodge",
       "fr": "Blue Wave Lodge",

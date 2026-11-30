@@ -15,6 +15,8 @@ import { RoomDetailView } from '../src/views/RoomDetailView';
 import { BookingView } from '../src/views/BookingView';
 import { Footer } from '../src/components/Footer';
 import { ConciergeModal } from '../src/components/ConciergeModal';
+import { ExperienceView } from '../src/views/ExperienceView';
+import { EXPERIENCES } from '../src/data/experiences';
 
 const noop = () => {};
 const escape = (text: string) => renderToStaticMarkup(<>{text}</>);
@@ -41,6 +43,7 @@ for (const language of ['en', 'fr', 'ar'] as const) {
       [<HomeView {...props} language={language} />, ['Feel at Home.', 'Rooms & Apartments', 'Room + Surf Offers']],
       [<StayView language={language} onBook={noop} />, ['Rooms & Apartments', 'Can I book accommodation without surf?']],
       [<OffersView language={language} onChoose={noop} />, ['3 Nights + Surf', '4 Nights + Surf', '7 Nights + Surf', 'Price on request']],
+      ...EXPERIENCES.map(experience => [<ExperienceView experienceId={experience.id} language={language} onRequest={noop} />, [experience.title, experience.detailsTitle, experience.requestLabel]] as [React.ReactNode, string[]]),
       [<RoomDetailView room={ACCOMMODATIONS[0]} language={language} onBook={noop} />, ['Book Now', 'Bed details to be confirmed']],
       [<BookingView {...props} language={language} draft={emptyBooking} onChange={noop} />, ['Add Surf to Your Stay', 'Guest Details', 'Stay Only', 'To be confirmed']],
       [<Footer onNavigate={noop} language={language} />, ['Subscribe', 'Privacy Policy']],
@@ -95,4 +98,14 @@ test('legacy CMS English placeholders do not override built-in French or Arabic'
 test('all client rate details have French and Arabic catalog entries', () => {
   const phrases = [...ACCOMMODATION_OVERVIEW, RATE_NOTICE, ...STAY_PLANS.flatMap(plan => [plan.label, plan.low, plan.high, plan.includes]), ...STAY_EXTRAS.flatMap(extra => [extra.label, extra.price, extra.note])];
   for (const phrase of phrases) assert.ok(Object.hasOwn(translations.en, phrase), `Missing rate translation: ${phrase}`);
+});
+
+test('all experience copy has French and Arabic translations', () => {
+  for (const experience of EXPERIENCES) {
+    for (const phrase of [experience.title, experience.summary, experience.description, experience.imageAlt, experience.detailImageAlt, experience.detailsTitle, ...experience.details, experience.planning, experience.requestLabel, experience.learnLabel]) {
+      assert.ok(Object.hasOwn(translations.en, phrase), `Missing experience translation: ${phrase}`);
+      assert.notEqual(getTranslator('fr')(phrase), phrase);
+      assert.notEqual(getTranslator('ar')(phrase), phrase);
+    }
+  }
 });

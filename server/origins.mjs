@@ -24,5 +24,16 @@ export function trustedOrigins({ origin, production = false, env = process.env }
     if (production) throw new Error('Production APP_ORIGIN must use HTTPS.');
     origins.add('http://127.0.0.1:3000');
   }
+  // The local launcher binds to loopback. Both browser spellings reach it;
+  // keep the configured scheme and port, and never extend hosted origins.
+  if (!production && env.VERCEL !== '1') {
+    for (const value of [...origins]) {
+      const url = new URL(value);
+      if (url.hostname === '127.0.0.1') url.hostname = 'localhost';
+      else if (url.hostname === 'localhost') url.hostname = '127.0.0.1';
+      else continue;
+      origins.add(url.origin);
+    }
+  }
   return origins;
 }

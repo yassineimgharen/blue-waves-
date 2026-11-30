@@ -65,7 +65,7 @@ export const DiningView: React.FC<Props> = ({ language, onNavigate }) => {
 
       {/* TAB SWITCHER */}
       <div className="sticky top-[104px] md:top-[112px] z-30 bg-[#f6faff]/95 dark:bg-[#0b1d29]/95 backdrop-blur-xl border-b border-[#bfc7d2]/20 shadow-sm">
-        <div className="max-w-[1360px] mx-auto px-4 md:px-12 py-3 flex gap-3">
+        <div className="max-w-[1360px] mx-auto px-4 md:px-12 py-3 flex flex-wrap gap-3">
           <button
             onClick={() => setActiveTab('rooftop')}
             className={`flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold transition-all ${activeTab === 'rooftop' ? 'bg-[#006194] text-white shadow-sm' : 'bg-[#ebf5ff] dark:bg-white/10 text-[#3f4850] dark:text-[#cadced] hover:bg-[#d8ebfc]'}`}

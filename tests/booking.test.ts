@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ACCOMMODATIONS, SURF_ADDONS } from '../src/data/accommodations';
-import { emptyBooking, bookingQuote, bookingError, addNights, stayNights, roomPrice } from '../src/lib/booking';
+import { emptyBooking, bookingQuote, bookingError, addNights, stayNights, roomPrice, selectExperience } from '../src/lib/booking';
 import { reservationPayload } from '../src/lib/reservation';
 
 const room = { ...ACCOMMODATIONS[0], pricePerNight: 120, maxGuests: 2 };
@@ -82,4 +82,22 @@ test('group requests allow room allocation by the lodge; individual requests sti
   assert.match(bookingError({ ...group, groupBooking: false }, room, '2027-01-01')!, /capacity/);
   assert.equal(bookingQuote(group, room).total, null);
   assert.equal(reservationPayload(group, room).rooms, 'Group allocation to be confirmed');
+});
+
+test('experience requests preserve stay choices, keep yoga optional and include it in the reservation payload', () => {
+  const selected = { ...draft, extras: ['airport'], offerId: 'stay-surf-3', offerNights: 3 };
+  assert.deepEqual(selectExperience(selected, 'surf'), { ...selected, surfAddon: 'pack' });
+  const yoga = selectExperience(selected, 'yoga');
+  assert.equal(yoga.surfAddon, 'none');
+  assert.equal(yoga.checkIn, selected.checkIn);
+  assert.equal(yoga.checkOut, selected.checkOut);
+  assert.equal(yoga.roomId, selected.roomId);
+  assert.equal(yoga.offerId, selected.offerId);
+  assert.deepEqual(selectExperience(yoga, 'yoga').extras, ['airport', 'yoga']);
+  assert.equal(bookingQuote(yoga, room).total, null);
+  const payload = reservationPayload(yoga, room);
+  assert.match(payload.extras, /Yoga session — Price on request/);
+  assert.match(payload.special_requests, /Yoga session/);
+  assert.equal(payload.grand_total, 'To be confirmed');
+  assert.deepEqual(emptyBooking.extras, []);
 });
